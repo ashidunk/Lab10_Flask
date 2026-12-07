@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>My Profile</h2>
+
+{% if user.image_filename %}
+
+    <img
+        src="{{ url_for('static', filename='uploads/' + user.image_filename) }}"
+        alt="Profile Picture"
+        width="150"
+    >
+
+{% else %}
+
+    <p>No profile picture uploaded.</p>
+
+{% endif %}
+
+<form method="POST" enctype="multipart/form-data">
+
+    <div>
+        <label>Display Name:</label><br>
+        <input
+            type="text"
+            name="display_name"
+            value="{{ user.display_name or '' }}"
+            required
+        >
+    </div>
+
+    <div>
+        <label>Profile Picture:</label><br>
+        <input
+            type="file"
+            name="profile_image"
+            accept=".jpg,.jpeg,.png"
+        >
+    </div>
+
+    <button type="submit">Update Profile</button>
+
+</form>
+
+{% endblock %}
